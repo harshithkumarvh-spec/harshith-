@@ -42,6 +42,7 @@ public class MainActivity extends Activity {
     private boolean wantsPreview;
     private boolean isResumed;
     private boolean openingCamera;
+    private boolean cameraConfigurationReady;
 
     private final Handler cameraHandler = new Handler(Looper.getMainLooper());
 
@@ -162,11 +163,16 @@ public class MainActivity extends Activity {
             cameraManager.openCamera(selectedCameraId, cameraStateCallback, cameraHandler);
         } catch (CameraAccessException | SecurityException exception) {
             openingCamera = false;
+            cameraConfigurationReady = false;
             statusView.setText(R.string.camera_unavailable);
         }
     }
 
     private boolean selectCamera() throws CameraAccessException {
+        if (cameraConfigurationReady) {
+            return true;
+        }
+
         String fallbackCameraId = null;
         String backCameraId = null;
         for (String id : cameraManager.getCameraIdList()) {
@@ -194,6 +200,7 @@ public class MainActivity extends Activity {
         Size[] sizes = configurations == null
                 ? null : configurations.getOutputSizes(SurfaceTexture.class);
         if (sizes == null || sizes.length == 0) {
+            cameraConfigurationReady = false;
             statusView.setText(R.string.camera_unavailable);
             return false;
         }
@@ -216,6 +223,7 @@ public class MainActivity extends Activity {
         sensorOrientation = orientation == null ? 0 : orientation;
         Integer facing = characteristics.get(CameraCharacteristics.LENS_FACING);
         frontCamera = facing != null && facing == CameraCharacteristics.LENS_FACING_FRONT;
+        cameraConfigurationReady = true;
         return true;
     }
 
@@ -239,6 +247,7 @@ public class MainActivity extends Activity {
                 @Override
                 public void onDisconnected(CameraDevice camera) {
                     openingCamera = false;
+                    cameraConfigurationReady = false;
                     if (cameraDevice == camera) {
                         cameraDevice = null;
                         closePreviewResources();
@@ -250,6 +259,7 @@ public class MainActivity extends Activity {
                 @Override
                 public void onError(CameraDevice camera, int error) {
                     openingCamera = false;
+                    cameraConfigurationReady = false;
                     if (cameraDevice == camera) {
                         cameraDevice = null;
                         closePreviewResources();
