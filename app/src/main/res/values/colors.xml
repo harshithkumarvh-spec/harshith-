@@ -1,0 +1,6 @@
+<resources>
+    <color name="screen_background">#101418</color>
+    <color name="preview_background">#000000</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#CFD8DC</color>
+</resources>

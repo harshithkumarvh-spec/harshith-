@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Old Phone Camera</string>
+    <string name="privacy_note">Live preview stays on this phone. Nothing is recorded or sent.</string>
+    <string name="start_viewing">Start viewing</string>
+    <string name="stop_viewing">Stop viewing</string>
+    <string name="preview_stopped">Camera is off. Tap Start viewing to begin.</string>
+    <string name="preview_starting">Starting camera preview...</string>
+    <string name="preview_live">Live preview is on</string>
+    <string name="preview_paused">Preview paused while this app is in the background.</string>
+    <string name="camera_permission_requested">Allow camera access to show the live preview.</string>
+    <string name="camera_permission_denied">Camera permission was denied. Allow it in Settings to use preview.</string>
+    <string name="camera_unavailable">The camera could not be opened. Close other camera apps and try again.</string>
+    <string name="camera_disconnected">The camera disconnected. Tap Start viewing to try again.</string>
+    <string name="no_camera_found">No available camera was found on this device.</string>
+</resources>
